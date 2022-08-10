@@ -1,0 +1,40 @@
+{% comment %}
+  Cart drawer — slides in from right. Alpine-powered.
+  Usage: {% render 'cart-drawer' %}
+{% endcomment %}
+<aside
+  x-data="cartDrawer()"
+  x-show="open"
+  @keydown.escape.window="close()"
+  @cart:open.window="open = true"
+  class="cart-drawer"
+  x-cloak
+>
+  <div class="cart-drawer__overlay" @click="close()"></div>
+  <div class="cart-drawer__panel" role="dialog" aria-label="Shopping cart">
+    <header>
+      <h2>Your cart</h2>
+      <button type="button" @click="close()" aria-label="Close">×</button>
+    </header>
+    <div class="cart-drawer__items">
+      <template x-for="line in lines" :key="line.key">
+        <div class="cart-drawer__item">
+          <img :src="line.image" :alt="line.title">
+          <div>
+            <p x-text="line.title"></p>
+            <p x-text="formatMoney(line.price)"></p>
+            <div>
+              <button @click="update(line.key, line.quantity - 1)">−</button>
+              <span x-text="line.quantity"></span>
+              <button @click="update(line.key, line.quantity + 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <footer>
+      <p>Subtotal: <strong x-text="formatMoney(subtotal)"></strong></p>
+      <a href="/checkout" class="btn btn--primary">Checkout</a>
+    </footer>
+  </div>
+</aside>
