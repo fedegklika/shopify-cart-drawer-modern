@@ -1,0 +1,15 @@
+{% comment %}Free shipping progress bar — shown in cart drawer footer.{% endcomment %}
+<div
+  x-data="{ threshold: {{ settings.free_shipping_threshold | default: 5000 }} }"
+  class="fs-bar"
+>
+  <template x-if="subtotal < threshold">
+    <p>Add <strong x-text="formatMoney(threshold - subtotal)"></strong> more for free shipping</p>
+  </template>
+  <template x-if="subtotal >= threshold">
+    <p>🎉 You unlocked free shipping!</p>
+  </template>
+  <div class="fs-bar__track">
+    <div class="fs-bar__fill" :style="`width: ${Math.min(100, (subtotal / threshold) * 100)}%`"></div>
+  </div>
+</div>
