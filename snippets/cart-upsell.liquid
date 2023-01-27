@@ -1,0 +1,16 @@
+{% assign upsell = recommendations.products | first %}
+{% if upsell %}
+  <div class="cart-upsell">
+    <p>You might also like</p>
+    <div>
+      <img src="{{ upsell.featured_image | img_url: '80x80' }}" alt="">
+      <div>
+        <p>{{ upsell.title }}</p>
+        <p>{{ upsell.price | money }}</p>
+        <button
+          @click="fetch('/cart/add.js', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:{{ upsell.variants.first.id }},quantity:1})}).then(()=>refresh())"
+        >Add</button>
+      </div>
+    </div>
+  </div>
+{% endif %}
