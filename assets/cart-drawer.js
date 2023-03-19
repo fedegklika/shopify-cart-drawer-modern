@@ -33,3 +33,14 @@ window.cartDrawer = function() {
     close() { this.open = false; }
   };
 };
+
+function trapFocus(container) {
+  const focusables = container.querySelectorAll('button, a, input, [tabindex]:not([tabindex="-1"])');
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  container.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+}
