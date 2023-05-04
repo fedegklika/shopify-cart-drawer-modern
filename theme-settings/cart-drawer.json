@@ -1,0 +1,9 @@
+{
+  "name": "Cart Drawer",
+  "settings": [
+    { "type": "checkbox", "id": "enable_cart_drawer", "label": "Enable cart drawer", "default": true },
+    { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (cents)", "default": 5000 },
+    { "type": "checkbox", "id": "enable_upsell", "label": "Show upsell in drawer", "default": true },
+    { "type": "color", "id": "drawer_bg_color", "label": "Drawer background", "default": "#ffffff" }
+  ]
+}
