@@ -29,6 +29,14 @@ Drop-in, dependency-light cart drawer for any Shopify theme (Dawn, Craftsman, cu
 
 See `theme-settings/cart-drawer.json` for merchant-editable settings.
 
+## 🧪 Testing
+
+E2E tests via Playwright. Point at your dev store:
+
+```bash
+SHOP_URL=https://your-dev.myshopify.com npx playwright test
+```
+
 ## 📄 License
 
 MIT
