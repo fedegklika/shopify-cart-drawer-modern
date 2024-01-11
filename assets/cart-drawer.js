@@ -17,6 +17,8 @@ window.cartDrawer = function() {
       this.subtotal = cart.total_price;
     },
 
+    _updateDebounce: null,
+
     async update(key, qty) {
       await fetch('/cart/change.js', {
         method: 'POST',
