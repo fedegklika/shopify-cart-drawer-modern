@@ -4,6 +4,7 @@ Drop-in, dependency-light cart drawer for any Shopify theme (Dawn, Craftsman, cu
 
 ![Shopify](https://img.shields.io/badge/Shopify-96BF48?style=for-the-badge&logo=shopify&logoColor=white)
 ![Liquid](https://img.shields.io/badge/Liquid-4FC08D?style=for-the-badge)
+![Size](https://img.shields.io/badge/Bundle-<8KB-blue?style=for-the-badge)
 ![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=black)
 
 ## ✨ Features
