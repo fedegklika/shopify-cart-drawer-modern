@@ -29,7 +29,7 @@ window.cartDrawer = function() {
     },
 
     formatMoney(cents) {
-      return Shopify.formatMoney ? Shopify.formatMoney(cents) : (cents / 100).toFixed(2);
+      try { return Shopify.formatMoney(cents, "{{ shop.money_format }}"); } catch { return (cents / 100).toFixed(2); }
     },
 
     close() { this.open = false; }
