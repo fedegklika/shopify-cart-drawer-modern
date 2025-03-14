@@ -24,7 +24,7 @@ Drop-in, dependency-light cart drawer for any Shopify theme (Dawn, Craftsman, cu
    ```liquid
    {% render 'cart-drawer' %}
    ```
-3. Add Alpine.js (if not already): `<script defer src="https://unpkg.com/alpinejs"></script>`
+3. Add Alpine.js (if not already): `<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>`
 
 ## 📖 Customizing
 
