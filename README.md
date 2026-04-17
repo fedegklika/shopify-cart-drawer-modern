@@ -41,3 +41,5 @@ SHOP_URL=https://your-dev.myshopify.com npx playwright test
 ## 📄 License
 
 MIT
+
+<sub>Built by [Federico Klikaylo](https://klikaylo.dev) · MIT licensed</sub>
